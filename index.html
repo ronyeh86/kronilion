@@ -814,7 +814,7 @@ function submit(ev){
   if(after>before)setTimeout(()=>arrival(after),150);
   showNext(after>before?2400:350)}
 let LASTRES=null;
-const GAME_URL='https://claude.ai/artifact/HvWvELKYoxedevyVS8e4oB';
+const GAME_URL='https://kronilion.vercel.app';
 function loadImg(src){return new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src})}
 async function makeShareCard(R){
   const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
