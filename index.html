@@ -275,7 +275,7 @@ h1{font-family:RK,Heebo,sans-serif;font-weight:900}
       <li>בכל שאלה יש <b>25 שניות</b>. התשובה צריכה להתאים לשאלה: תשובה שגויה או לא מתאימה, או כזו שהמשחק לא מכיר, נדחית. נסו אחרת, הזמן ממשיך לרוץ.</li>
       <li>מכונת הזמן פועלת על <b>קריסטלים</b>. כל תשובה נותנת קריסטלים: נפוצה מעט, נדירה הרבה.</li>
       <li>ככל שאוספים יותר קריסטלים המכונה חוזרת רחוק יותר ועוברת <b>עידנים</b>. המפה מראה כמה קריסטלים צריך לכל עידן.</li>
-      <li>זמן שנגמר הוא <b>פסילה</b>, ואחרי 3 פסילות המסע נגמר. דילוג על שאלה אינו פסילה, אבל זה <b>קלקול במכונה</b> שעולה 1,000 קריסטלים. מותר לדלג עד 3 פעמים בכל מסע, ורק אם יש לך מספיק קריסטלים.</li>
+      <li>זמן שנגמר הוא <b>פסילה</b>, ואחרי 3 פסילות המסע נגמר. דילוג על שאלה אינו פסילה, אבל זה <b>קלקול במכונה</b> שעולה 500 קריסטלים. מותר לדלג עד 3 פעמים בכל מסע, ורק אם יש לך מספיק קריסטלים.</li>
     </ul></div></div>
   <div class="sheet" id="shEras" hidden><div class="pxpanel"><button class="x" data-x>✕</button><h2>מפת העידנים</h2><div class="sub" style="margin-bottom:6px">כמה קריסטלים צריך לכל עידן</div><table id="eraMap"></table></div></div>
   <div class="sheet" id="shLb" hidden><div class="pxpanel"><button class="x" data-x>✕</button><h2>דירוג</h2><div id="lbTabs"><button data-p="day">יומי</button><button data-p="week">שבועי</button><button data-p="all">כל הזמנים</button></div><table id="lbTable"></table><p class="mini" id="lbNickLine"></p></div></div>
@@ -298,7 +298,7 @@ h1{font-family:RK,Heebo,sans-serif;font-weight:900}
     <div class="tmr"><svg viewBox="0 0 44 44"><circle class="t0" cx="22" cy="22" r="19"/><circle class="t1" id="tring" cx="22" cy="22" r="19"/></svg><span id="secs">25</span></div>
     <input id="answer" type="text" inputmode="text" enterkeyhint="send" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="התשובה שלך...">
     <button class="btn" type="submit">שלח</button>
-    <button class="btn skip" type="button" id="skipBtn">דלג<small>‎−1,000 · 3</small></button>
+    <button class="btn skip" type="button" id="skipBtn">דלג<small>‎−500 · 3</small></button>
   </form>
   <div class="msg" id="msg"></div>
   <div class="stage" id="stage">
@@ -789,7 +789,7 @@ function skipQ(){
   showNext(450)}
 function timeout(){strike('time')}
 let skipT=0;
-const MAX_SKIPS=3,skipPrice=()=>1000,skipsLeft=()=>Math.max(0,MAX_SKIPS-(S.skips||0));
+const MAX_SKIPS=3,skipPrice=()=>500,skipsLeft=()=>Math.max(0,MAX_SKIPS-(S.skips||0));
 const fmtP=n=>'\u200e−'+n.toLocaleString('he-IL');
 function resetSkip(){clearTimeout(skipT);const b=$('skipBtn'),p=skipPrice(),L=skipsLeft(),ok=L>0&&S.Y>=p;b.classList.remove('sure');b.disabled=!ok;b.style.opacity=ok?'':'.45';b.innerHTML=L<=0?'דלג<small>אזלו</small>':ok?'דלג<small>'+fmtP(p)+' · '+L+'</small>':'דלג<small>'+fmtP(p)+' חסר</small>'}
 $('skipBtn').onmousedown=e=>e.preventDefault();
