@@ -392,7 +392,7 @@ function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m)return n;i
 function buildBank(data){
   BANK=data.map(Q=>{
     const items=Q.a.split(',').map(x=>x.trim()).filter(Boolean),N=items.length;
-    const w=items.map((_,i)=>1/Math.pow(i+1,0.85)),sum=w.reduce((a,b)=>a+b,0);
+    const w=items.map((_,i)=>1/Math.pow(i+1,0.9)),sum=w.reduce((a,b)=>a+b,0);
     const o={q:Q.q,N,exact:new Map(),map:new Map()};
     let cumB=0;items.forEach((it,i)=>{const vs=it.split('/'),h={label:vs[0],share:w[i]/sum,rank:i,N,cum:cumB/sum};cumB+=w[i];
       vs.forEach(v=>{const e=norm(v);if(e&&!o.exact.has(e))o.exact.set(e,h);const k=key(v);if(k&&!o.map.has(k))o.map.set(k,h)})});
