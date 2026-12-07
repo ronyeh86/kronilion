@@ -153,6 +153,7 @@ details summary{cursor:pointer;color:var(--ink)}
 /* ===== סגנון פיקסלים כללי ===== */
 #eraMap td{font-family:RK,Heebo,sans-serif;font-weight:900;font-size:1.02rem}#eraMap td:nth-child(3){color:#ffd166}
 
+.pvNote{margin:10px 0 0;padding:8px 10px;background:#0c1a3a;color:#cfe0ff;font-size:12px;line-height:1.5;border-radius:3px;box-shadow:0 0 0 2px #1d3a73;display:flex;gap:8px;align-items:center}.pvNote[hidden]{display:none}.pvNote button{flex:none;background:#ffd166;color:#1a1200;border:0;padding:6px 10px;border-radius:3px;font:inherit;font-weight:700;cursor:pointer}
 .lbMenu{display:block;width:100%;margin:10px 0 0;padding:10px 12px;background:#0c1a3a;color:#fff;border:0;border-radius:3px;box-shadow:0 0 0 3px #050c1a,inset 0 0 0 2px #1d3a73;cursor:pointer;text-align:right;font-family:inherit}
 .lbH{font-family:RK,Heebo,sans-serif;font-weight:900;color:#ffd166;font-size:1.05rem;margin-bottom:6px}
 .lbR{display:flex;gap:10px;align-items:center;padding:3px 0;font-size:.98rem}.lbR b{flex:1;font-family:RK,Heebo,sans-serif;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbR span:first-child{width:2em;text-align:center}.lbR span:last-child{color:#7bdcf0;font-weight:700}
@@ -258,6 +259,7 @@ h1{font-family:RK,Heebo,sans-serif;font-weight:900}
     <button class="pxbtn sec" data-open="shTiers">דרגות נדירות</button>
   </div>
   <button class="lbMenu" type="button" data-open="shLb"><div class="lbH">🏆 המובילים השבוע · לדירוג המלא</div><div id="lbMenuRows"><div class="sub">טוען...</div></div></button>
+  <div class="pvNote" id="pvNote"><span>המשחק שומר את התשובות שאתם מקלידים בצורה אנונימית (בלי שם ובלי פרטים אישיים), כדי לשפר את דירוג הנדירות. אל תכתבו פרטים אישיים.</span> <button type="button" id="pvOk">הבנתי</button></div>
   <p class="mini">אב טיפוס. הנדירות כרגע היא הערכה לפי דירוג תשובות, ולא נתוני שחקנים אמיתיים.</p>
 
   <div class="sheet" id="shHelp" hidden><div class="pxpanel"><button class="x" data-x>✕</button><h2>איך משחקים</h2>
@@ -811,9 +813,10 @@ function submit(ev){
   ev.preventDefault();if(S.locked||S.over)return;
   const raw=$('answer').value;if(!norm(raw))return;
   const hit=lookup(S.Q,raw);
-  if(!hit){S.rejected.push({q:S.Q.q,t:raw.trim()});SFX.bad();
+  if(!hit){S.rejected.push({q:S.Q.q,t:raw.trim()});aqPush(S.Q.q,norm(raw),null);SFX.bad();
     const inp=$('answer');inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');
     $('msg').textContent='התשובה לא מתאימה לשאלה או שהמשחק לא מכיר אותה. נסו אחרת!';return}
+  aqPush(S.Q.q,norm(raw),hit.label);
   S.locked=true;cancelAnimationFrame(S.raf);$('answer').disabled=true;
   const nrm=Math.min(1,hit.cum),ti=(hit.N>1&&hit.rank===hit.N-1)?5:[.3,.5,.68,.82,.93].findIndex(t=>hit.cum<t)<0?4:[.3,.5,.68,.82,.93].findIndex(t=>hit.cum<t),T=TIERS[ti],gain=T[5],before=eraIdx(S.Y);
   S.Y+=gain;const after=eraIdx(S.Y);
@@ -935,6 +938,13 @@ async function submitEnd(){const box=$('lbEnd'),R=LASTRES;box.hidden=true;if(!R|
       +(r.accepted?'':'<div class="sub">כבר יש לך תוצאה טובה יותר היום. היא נשארת בדירוג.</div>')+'<button class="lbLink" id="lbOpen" type="button">לדירוג המלא</button>';
     $('lbOpen').onclick=()=>{$('shLb').hidden=false;loadLb()}}
   catch(e){box.innerHTML='<div class="sub">הדירוג לא זמין כרגע.</div><button class="lbLink" id="lbRetry" type="button">נסו שוב</button>';$('lbRetry').onclick=submitEnd}}
+/* ===== איסוף תשובות אנונימי (לשיפור הנדירות) ===== */
+let AQ=[],aqBusy=false;try{AQ=JSON.parse(store.get('aq')||'[]')}catch(e){AQ=[]}
+function aqPush(q,t,m){if(!t)return;AQ.push({q:q,t:String(t).slice(0,40),m:m||null});if(AQ.length>200)AQ=AQ.slice(-200);store.set('aq',JSON.stringify(AQ));aqFlush()}
+async function aqFlush(){if(aqBusy||!AQ.length)return;aqBusy=true;try{while(AQ.length){const b=AQ.slice(0,20);const r=await rpc('submit_answers',{p_device:devId(),p_rows:b});AQ=AQ.slice(b.length);store.set('aq',JSON.stringify(AQ));if(r&&r.ok===false&&r.reason==='rate_limited'){AQ=[];store.set('aq','[]');break}}}catch(e){}aqBusy=false}
+$('pvOk')&&($('pvOk').onclick=()=>{store.set('pv','1');$('pvNote').hidden=true});
+if(store.get('pv')==='1'&&$('pvNote'))$('pvNote').hidden=true;
+setTimeout(aqFlush,1500);
 let sureT=0;
 $('endBtn').onclick=()=>{const b=$('endBtn');
   if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='בטוח? לחצו שוב';clearTimeout(sureT);sureT=setTimeout(()=>{b.classList.remove('sure');b.textContent='סיים משחק'},3000);return}
