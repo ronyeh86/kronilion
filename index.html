@@ -152,6 +152,16 @@ details summary{cursor:pointer;color:var(--ink)}
 .mini{font-size:.8rem;color:var(--dim);text-align:center;text-shadow:0 1px 6px #000}
 /* ===== סגנון פיקסלים כללי ===== */
 #eraMap td{font-family:RK,Heebo,sans-serif;font-weight:900;font-size:1.02rem}#eraMap td:nth-child(3){color:#ffd166}
+
+.lbMenu{display:block;width:100%;margin:10px 0 0;padding:10px 12px;background:#0c1a3a;color:#fff;border:0;border-radius:3px;box-shadow:0 0 0 3px #050c1a,inset 0 0 0 2px #1d3a73;cursor:pointer;text-align:right;font-family:inherit}
+.lbH{font-family:RK,Heebo,sans-serif;font-weight:900;color:#ffd166;font-size:1.05rem;margin-bottom:6px}
+.lbR{display:flex;gap:10px;align-items:center;padding:3px 0;font-size:.98rem}.lbR b{flex:1;font-family:RK,Heebo,sans-serif;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbR span:first-child{width:2em;text-align:center}.lbR span:last-child{color:#7bdcf0;font-weight:700}
+#lbTabs{display:flex;gap:6px;margin:8px 0}#lbTabs button{flex:1;padding:8px 4px;font:900 .95rem RK,Heebo,sans-serif;color:#fff;background:#12284f;border:0;border-radius:3px;box-shadow:0 0 0 2px #050c1a;cursor:pointer}#lbTabs button.on{background:#ff5f93}
+#lbTable{width:100%;border-collapse:collapse;font-size:.95rem}#lbTable td{padding:6px 4px;border-bottom:1px solid #1d3a73}#lbTable td:nth-child(2){font-family:RK,Heebo,sans-serif;font-weight:900}#lbTable td:nth-child(3){color:#7bdcf0;white-space:nowrap}#lbTable td.era{color:var(--dim);font-size:.8rem}#lbTable tr.me{background:rgba(255,207,77,.15)}
+.lbEnd{margin:10px 0;padding:12px;background:#0c1a3a;border-radius:3px;box-shadow:0 0 0 3px #050c1a,inset 0 0 0 2px #1d3a73;text-align:center}
+.lbRanks{display:flex;gap:8px;justify-content:center;margin:6px 0}.lbRanks div{flex:1;background:#12284f;border-radius:3px;padding:8px 2px}.lbRanks b{display:block;font:900 1.4rem RK,Heebo,sans-serif;color:#ffd166}.lbRanks small{color:var(--dim)}
+.lbForm{display:flex;gap:8px;margin-top:8px}.lbForm input{flex:1;min-width:0;padding:11px;font:700 1rem Heebo,sans-serif;border-radius:3px;border:2px solid #1d3a73;background:#060f24;color:#fff}.lbForm button{background:#2a8f6a;padding:0 16px;font-weight:900}
+.lbErr{color:var(--bad);min-height:1.2em;margin-top:6px;font-size:.9rem}.lbLink{background:none;border:0;color:#7bdcf0;text-decoration:underline;cursor:pointer;font:inherit;margin-top:6px}
 .pxi{width:16px;height:16px;image-rendering:pixelated;vertical-align:-3px}
 .pxi.sm{width:24px;height:24px;vertical-align:-7px}.pxi.lg{width:32px;height:32px}.pxi.xl{width:48px;height:48px}.pxi.xxl{width:64px;height:64px}
 .hud .emoji{display:grid;place-items:center}
@@ -247,6 +257,7 @@ h1{font-family:RK,Heebo,sans-serif;font-weight:900}
     <button class="pxbtn sec" data-open="shEras">מפת העידנים</button>
     <button class="pxbtn sec" data-open="shTiers">דרגות נדירות</button>
   </div>
+  <button class="lbMenu" type="button" data-open="shLb"><div class="lbH">🏆 המובילים השבוע · לדירוג המלא</div><div id="lbMenuRows"><div class="sub">טוען...</div></div></button>
   <p class="mini">אב טיפוס. הנדירות כרגע היא הערכה לפי דירוג תשובות, ולא נתוני שחקנים אמיתיים.</p>
 
   <div class="sheet" id="shHelp" hidden><div class="pxpanel"><button class="x" data-x>✕</button><h2>איך משחקים</h2>
@@ -258,6 +269,8 @@ h1{font-family:RK,Heebo,sans-serif;font-weight:900}
       <li>זמן שנגמר הוא <b>פסילה</b>, ואחרי 3 פסילות המסע נגמר. דילוג על שאלה אינו פסילה, אבל זה <b>קלקול במכונה</b> שעולה 1,000 קריסטלים. מותר לדלג עד 3 פעמים בכל מסע, ורק אם יש לך מספיק קריסטלים.</li>
     </ul></div></div>
   <div class="sheet" id="shEras" hidden><div class="pxpanel"><button class="x" data-x>✕</button><h2>מפת העידנים</h2><div class="sub" style="margin-bottom:6px">כמה קריסטלים צריך לכל עידן</div><table id="eraMap"></table></div></div>
+  <div class="sheet" id="shLb" hidden><div class="pxpanel"><button class="x" data-x>✕</button><h2>דירוג</h2><div id="lbTabs"><button data-p="day">יומי</button><button data-p="week">שבועי</button><button data-p="all">כל הזמנים</button></div><table id="lbTable"></table><p class="mini" id="lbNickLine"></p></div></div>
+  <div class="sheet" id="shNick" hidden><div class="pxpanel"><button class="x" data-x>✕</button><h2>בחירת כינוי</h2><div class="sub">2 עד 16 תווים: עברית, אנגלית או מספרים. בלי שם אמיתי, טלפון או קישורים.</div><div class="lbForm"><input id="nickIn" maxlength="16" autocomplete="off" placeholder="הכינוי שלכם"><button class="pxbtn" id="nickSave">שמירה</button></div><div id="nickErr" class="lbErr"></div></div></div>
   <div class="sheet" id="shTiers" hidden><div class="pxpanel"><button class="x" data-x>✕</button><h2>דרגות נדירות</h2><div class="sub" style="margin-bottom:6px">כמה קריסטלים כל תשובה שווה</div><table id="tierMap"></table></div></div>
 </section>
 
@@ -295,6 +308,7 @@ h1{font-family:RK,Heebo,sans-serif;font-weight:900}
     <div id="endNote"></div>
   </div>
   <div class="endStats" id="endScore"></div>
+  <div class="lbEnd" id="lbEnd" hidden></div>
   <div class="glass"><b class="cat">קטלוג הנדירות שלך</b> <small class="sub">(מהנדיר ביותר לנפוץ ביותר)</small><table id="endTable"></table></div>
   <div class="glass" id="rejBox" hidden>
     <details><summary>תשובות שהמשחק לא הכיר (<span id="rejN"></span>)</summary>
@@ -714,7 +728,7 @@ function drawMach(){if($('game').hidden)return;gFrame++;MG.clearRect(0,0,28,26);
 setInterval(drawMach,83);
 setInterval(drawMenu,83);
 addEventListener('resize',()=>{if(!$('start').hidden)buildMenu()});
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{$(b.dataset.open).hidden=false});
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{$(b.dataset.open).hidden=false;if(b.dataset.open==='shLb')loadLb()});
 document.querySelectorAll('.sheet').forEach(sh=>sh.addEventListener('click',e=>{if(e.target===sh||e.target.hasAttribute('data-x'))sh.hidden=true}));
 /* ===== התאמת המסך למקלדת הפתוחה ===== */
 function fitGame(){const vv=window.visualViewport,g=$('game');if(!vv||g.hidden)return;
@@ -873,7 +887,7 @@ function finish(win){
   const rar=S.answers.slice().sort((a,b)=>b.gain-a.gain||a.share-b.share)[0];
   $('endScore').innerHTML='<div class="stat"><b>'+Math.round(S.Y).toLocaleString('he-IL')+' '+CR+'</b><small>קריסטלים</small></div><div class="stat"><b>'+S.answers.length+'</b><small>שאלות שנענו</small></div>'
     +(rar?'<div class="stat wide" style="color:'+TIERS[rar.ti][4]+'"><b>'+pxIcon(TIERS[rar.ti][1],'sm')+' “'+rar.a+'”</b><small>התשובה הנדירה ביותר שלך · '+TIERS[rar.ti][2]+' · '+rar.q+'</small></div>':'');
-  LASTRES={win:win===true,era:e,ago:$('endAgo').textContent,eraName:$('endEra').textContent,y:Math.round(S.Y),n:S.answers.length,rar:rar||null,ei:i};
+  LASTRES={win:win===true,era:e,ago:$('endAgo').textContent,eraName:$('endEra').textContent,y:Math.round(S.Y),n:S.answers.length,rar:rar||null,ei:i};submitEnd();
   if(win===true||isRec||(rar&&rar.ti>=4))setTimeout(()=>burst(win===true?5:4),350);
   let rows='';for(let ti=TIERS.length-1;ti>=0;ti--){const g=S.answers.filter(a=>a.ti===ti).sort((a,b)=>b.gain-a.gain);if(!g.length)continue;
     rows+='<tr class="th" style="color:'+TIERS[ti][4]+'"><td colspan="3">'+pxIcon(TIERS[ti][1],'sm')+' '+TIERS[ti][2]+' ('+g.length+')</td></tr>'+g.map(a=>'<tr><td>'+a.q+'</td><td>'+a.a+'</td><td>+'+a.gain.toLocaleString('he-IL')+' '+CR+'</td></tr>').join('')}
@@ -882,7 +896,45 @@ function finish(win){
   $('rejList').innerHTML=S.rejected.map(r=>r.q+': <b>'+r.t.replace(/</g,'&lt;')+'</b>').join('<br>')}
 function start(resume){musStop();$('scene').style.visibility='visible';MACH.style.setProperty('--tc','#7bdcb5');MACHC='#52f0cf';ac();setMute(muted);newState();if(resume===true&&loadSave()){}else store.set('save','');drawStrikes();hud(S.Y);musStart(eraIdx(S.Y));$('start').hidden=true;$('end').hidden=true;$('game').hidden=false;document.body.style.overflow='hidden';fitGame();nextQ();fitStage()}
 function home(){musStop();setTimeout(()=>{if(AC&&!$('start').hidden)musStart(-1)},60);document.body.style.overflow='';$('end').hidden=true;$('game').hidden=true;$('start').hidden=false;
-  const b=parseFloat(store.get('bestC')||'0');$('bestBox').hidden=!b;if(b)$('best').innerHTML=Math.round(b).toLocaleString('en-US')+' '+CR;$('secretBox').hidden=store.get('secret')!=='1';refreshResume();setScene(0);$('scene').style.visibility='hidden';buildMenu()}
+  const b=parseFloat(store.get('bestC')||'0');$('bestBox').hidden=!b;if(b)$('best').innerHTML=Math.round(b).toLocaleString('en-US')+' '+CR;$('secretBox').hidden=store.get('secret')!=='1';refreshResume();loadMenuLb();setScene(0);$('scene').style.visibility='hidden';buildMenu()}
+
+/* ===== דירוג (Supabase) ===== */
+const SB_URL='https://kcakqrtouififwvtqgsp.supabase.co',SB_KEY='sb_publishable_NyUkZOC8lddmDNB0a0ZMUA_dO3JChYM';
+const NICK_RE=/^[א-תa-zA-Z0-9 _.\-]{2,16}$/;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function devId(){let d=store.get('dev');if(!d){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});store.set('dev',d)}return d}
+async function rpc(name,args){const r=await fetch(SB_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw new Error('rpc '+r.status);return r.json()}
+const myNick=()=>store.get('nick')||'';
+const medal=i=>i===1?'🥇':i===2?'🥈':i===3?'🥉':'#'+i;
+const NICK_MSG={bad_nick:'הכינוי צריך להיות 2 עד 16 תווים: עברית, אנגלית, מספרים, רווח או _ - .',blocked_nick:'הכינוי לא מתאים. בחרו אחר.'};
+async function checkNick(v){v=v.trim().replace(/\s+/g,' ');if(!NICK_RE.test(v))return{ok:false,msg:NICK_MSG.bad_nick};
+  try{const r=await rpc('check_nick',{p_nick:v});return r.ok?{ok:true,nick:r.nick}:{ok:false,msg:NICK_MSG[r.reason]||NICK_MSG.bad_nick}}catch(e){return{ok:false,msg:'אין חיבור לדירוג כרגע. נסו שוב.'}}}
+function askNick(cb){const sh=$('shNick'),inp=$('nickIn'),err=$('nickErr');err.textContent='';inp.value=myNick();sh.hidden=false;setTimeout(()=>inp.focus(),50);
+  const go=async()=>{err.textContent='בודק...';const r=await checkNick(inp.value);if(!r.ok){err.textContent=r.msg;return}store.set('nick',r.nick);sh.hidden=true;if(cb)cb()};
+  $('nickSave').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}}
+async function loadMenuLb(){const el=$('lbMenuRows');if(!el)return;try{const b=await rpc('board',{p_period:'week',p_limit:3});
+  el.innerHTML=b.length?b.map(x=>'<div class="lbR"><span>'+medal(x.rank)+'</span><b>'+esc(x.nick)+'</b><span>'+Math.round(x.score).toLocaleString('he-IL')+' '+CR+'</span></div>').join(''):'<div class="sub">עוד אין תוצאות השבוע. תהיו הראשונים!</div>'}catch(e){el.innerHTML='<div class="sub">הדירוג לא זמין כרגע</div>'}}
+let lbP='week';
+async function loadLb(p){if(p)lbP=p;document.querySelectorAll('#lbTabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===lbP));
+  const t=$('lbTable');t.innerHTML='<tr><td>טוען...</td></tr>';const me=myNick().toLowerCase();
+  try{const b=await rpc('board',{p_period:lbP,p_limit:20});t.innerHTML=b.length?b.map(x=>'<tr'+(x.nick.toLowerCase()===me?' class="me"':'')+'><td>'+medal(x.rank)+'</td><td>'+esc(x.nick)+'</td><td>'+Math.round(x.score).toLocaleString('he-IL')+' '+CR+'</td><td class="era">'+esc(x.era||'')+'</td></tr>').join(''):'<tr><td>עוד אין תוצאות בטווח הזה</td></tr>'}
+  catch(e){t.innerHTML='<tr><td>הדירוג לא זמין כרגע. נסו שוב מאוחר יותר.</td></tr>'}
+  $('lbNickLine').innerHTML=myNick()?'הכינוי שלך: <b>'+esc(myNick())+'</b> · <button class="lbLink" id="lbChange" type="button">שינוי כינוי</button>':'עדיין לא בחרתם כינוי';
+  const c=$('lbChange');if(c)c.onclick=()=>{$('shLb').hidden=true;askNick(()=>{$('shLb').hidden=false;loadLb()})}}
+document.querySelectorAll('#lbTabs button').forEach(b=>b.onclick=()=>loadLb(b.dataset.p));
+async function submitEnd(){const box=$('lbEnd'),R=LASTRES;box.hidden=true;if(!R||!R.n||R.y<=0)return;box.hidden=false;
+  if(!myNick()){box.innerHTML='<div class="lbH">🏆 היכנסו לדירוג</div><div class="sub">בחרו כינוי (לא שם אמיתי)</div><div class="lbForm"><input id="lbIn" maxlength="16" autocomplete="off" placeholder="הכינוי שלכם"><button class="pxbtn" id="lbSave" type="button">שמירה</button></div><div class="lbErr" id="lbErr"></div><button class="lbLink" id="lbSkip" type="button">לא עכשיו</button>';
+    const go=async()=>{$('lbErr').textContent='בודק...';const r=await checkNick($('lbIn').value);if(!r.ok){$('lbErr').textContent=r.msg;return}store.set('nick',r.nick);submitEnd()};
+    $('lbSave').onclick=go;$('lbIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};$('lbSkip').onclick=()=>{box.hidden=true};return}
+  box.innerHTML='<div class="sub">מעדכן דירוג...</div>';
+  try{const r=await rpc('submit_score',{p_nick:myNick(),p_score:Math.min(60000,Math.round(R.y)),p_era:R.win?'ראשית היקום':R.eraName,p_answers:R.n,p_device:devId()});
+    if(!r.ok){if(r.reason==='blocked_nick'||r.reason==='bad_nick'){store.set('nick','');submitEnd();return}
+      box.innerHTML='<div class="sub">'+(r.reason==='rate_limited'?'רגע, מהר מדי. נסו שוב בעוד כמה שניות.':'לא הצלחנו לרשום את התוצאה בדירוג.')+'</div><button class="lbLink" id="lbRetry" type="button">נסו שוב</button>';$('lbRetry').onclick=submitEnd;return}
+    const cell=(k,n)=>'<div><b>'+(r[k]&&r[k].rank?'#'+r[k].rank:'-')+'</b><small>'+n+'</small></div>';
+    box.innerHTML='<div class="lbH">🏆 הדירוג שלך, '+esc(myNick())+'</div><div class="lbRanks">'+cell('day','היום')+cell('week','השבוע')+cell('all','כל הזמנים')+'</div>'
+      +(r.accepted?'':'<div class="sub">כבר יש לך תוצאה טובה יותר היום. היא נשארת בדירוג.</div>')+'<button class="lbLink" id="lbOpen" type="button">לדירוג המלא</button>';
+    $('lbOpen').onclick=()=>{$('shLb').hidden=false;loadLb()}}
+  catch(e){box.innerHTML='<div class="sub">הדירוג לא זמין כרגע.</div><button class="lbLink" id="lbRetry" type="button">נסו שוב</button>';$('lbRetry').onclick=submitEnd}}
 let sureT=0;
 $('endBtn').onclick=()=>{const b=$('endBtn');
   if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='בטוח? לחצו שוב';clearTimeout(sureT);sureT=setTimeout(()=>{b.classList.remove('sure');b.textContent='סיים משחק'},3000);return}
