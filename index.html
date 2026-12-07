@@ -822,7 +822,8 @@ function submit(ev){
   const hit=lookup(S.Q,raw);
   if(!hit){S.rejected.push({q:S.Q.q,t:raw.trim()});aqPush(S.Q.q,norm(raw),null);SFX.bad();
     const inp=$('answer');inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');
-    $('msg').textContent='התשובה לא מתאימה לשאלה או שהמשחק לא מכיר אותה. נסו אחרת!';return}
+    $('msg').textContent='“'+raw.trim()+'” – לא מזוהה (לא מתאים לשאלה, או שהמשחק לא מכיר). נסו אחרת!';
+    setTimeout(()=>{if(!S.locked&&!S.over&&inp.value===raw){inp.value='';inp.focus()}},650);return}
   aqPush(S.Q.q,norm(raw),hit.label);
   S.locked=true;cancelAnimationFrame(S.raf);$('answer').disabled=true;
   const nrm=Math.min(1,hit.cum),ti=(hit.N>1&&hit.rank===hit.N-1)?5:[.3,.5,.68,.82,.93].findIndex(t=>hit.cum<t)<0?4:[.3,.5,.68,.82,.93].findIndex(t=>hit.cum<t),T=TIERS[ti],gain=T[5],before=eraIdx(S.Y);
