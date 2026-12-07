@@ -588,7 +588,7 @@ function drawPart(p,t,dt){
   if(p.y>H+10){p.y=-10;p.x=Math.random()*W}if(p.y<-10&&(p.k==='ember'||p.k==='bubble')){p.y=H+10;p.x=Math.random()*W}if(p.x>W+10)p.x=-10;if(p.x<-10)p.x=W+10;
 }
 const PS=3;
-function resize(){W=innerWidth;H=innerHeight;cv.width=Math.ceil(W/PS);cv.height=Math.ceil(H/PS);cx.setTransform(1/PS,0,0,1/PS,0,0);if(sceneI>=0)build(sceneI)}
+function resize(){const nw=innerWidth,nh=innerHeight;if(H>0&&nw===W&&nh<=H)return;/* מקלדת נפתחת: לא מוחקים ולא בונים מחדש את הרקע */W=nw;H=nh;cv.width=Math.ceil(W/PS);cv.height=Math.ceil(H/PS);cv.style.height=H+'px';cx.setTransform(1/PS,0,0,1/PS,0,0);tPrev=0;if(sceneI>=0)build(sceneI)}
 const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],qz=v=>{v=Math.round(v/36)*36;return v<0?0:v>255?255:v};
 function post(){const w=cv.width,h=cv.height,id=cx.getImageData(0,0,w,h),d=id.data;
   for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4){const t=(BAY[(y&3)*4+(x&3)]/16-.5)*34;d[i]=qz(d[i]+t);d[i+1]=qz(d[i+1]+t);d[i+2]=qz(d[i+2]+t);d[i+3]=255}
@@ -729,7 +729,7 @@ const MG=$('machCv').getContext('2d');let gFrame=0;
 function drawMach(){if($('game').hidden)return;gFrame++;MG.clearRect(0,0,28,26);mMachine(14,1,RM?0:gFrame,MG)}
 setInterval(drawMach,83);
 setInterval(drawMenu,83);
-addEventListener('resize',()=>{if(!$('start').hidden)buildMenu()});
+let menuW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==menuW){menuW=innerWidth;if(!$('start').hidden)buildMenu()}});
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{$(b.dataset.open).hidden=false;if(b.dataset.open==='shLb')loadLb()});
 document.querySelectorAll('.sheet').forEach(sh=>sh.addEventListener('click',e=>{if(e.target===sh||e.target.hasAttribute('data-x'))sh.hidden=true}));
 /* ===== התאמת המסך למקלדת הפתוחה ===== */
