@@ -765,9 +765,11 @@ function hud(c){const i=eraIdx(c),e=ERAS[i],nx=ERAS[i+1];
 function tween(to){const from=S.shown,t0=performance.now(),D=1000;
   const step=now=>{const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);S.shown=from+(to-from)*e;hud(S.shown);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function drawStrikes(){$('strikes').innerHTML=[0,1,2].map(i=>'<span class="'+(i<S.strikes?'lost':'')+'">'+pxIcon('⏳','lg')+'</span>').join('')}
+const SEEN=(()=>{try{return new Set(JSON.parse(store.get('seenQ')||'[]'))}catch(e){return new Set()}})();
+function markSeen(q){if(SEEN.has(q))return;SEEN.add(q);store.set('seenQ',JSON.stringify([...SEEN]))}
 function nextQ(){
   if(S.over)return;
-  if(!S.deck.length)S.deck=BANK.map((_,i)=>i).sort(()=>Math.random()-.5);
+  if(!S.deck.length){const sh=a=>a.sort(()=>Math.random()-.5),ix=BANK.map((_,i)=>i);S.deck=sh(ix.filter(i=>SEEN.has(BANK[i].q))).concat(sh(ix.filter(i=>!SEEN.has(BANK[i].q))))}/* שאלות שהמכשיר עוד לא ענה עליהן יוצאות קודם (pop מהסוף) */
   S.Q=BANK[S.deck.pop()];S.n++;S.locked=false;S.lastSec=99;
   $('qn').textContent=S.n;$('question').textContent=S.Q.q+'?';$('msg').textContent='';$('res').innerHTML='';$('res').classList.remove('t4','t5');$('res').hidden=true;$('nextBtn').hidden=true;$('question').hidden=false;$('form').hidden=false;resetSkip();
   const inp=$('answer');inp.value='';inp.disabled=false;
@@ -952,7 +954,7 @@ async function submitEnd(){const box=$('lbEnd'),R=LASTRES;box.hidden=true;if(!R|
   catch(e){box.innerHTML='<div class="sub">הדירוג לא זמין כרגע.</div><button class="lbLink" id="lbRetry" type="button">נסו שוב</button>';$('lbRetry').onclick=submitEnd}}
 /* ===== איסוף תשובות אנונימי (לשיפור הנדירות) ===== */
 let AQ=[],aqBusy=false;try{AQ=JSON.parse(store.get('aq')||'[]')}catch(e){AQ=[]}
-function aqPush(q,t,m){if(!t)return;AQ.push({q:q,t:String(t).slice(0,40),m:m||null});if(AQ.length>200)AQ=AQ.slice(-200);store.set('aq',JSON.stringify(AQ));aqFlush()}
+function aqPush(q,t,m){if(!t)return;markSeen(q);AQ.push({q:q,t:String(t).slice(0,40),m:m||null});if(AQ.length>200)AQ=AQ.slice(-200);store.set('aq',JSON.stringify(AQ));aqFlush()}
 async function aqFlush(){if(aqBusy||!AQ.length)return;aqBusy=true;try{while(AQ.length){const b=AQ.slice(0,20);const r=await rpc('submit_answers',{p_device:devId(),p_rows:b});AQ=AQ.slice(b.length);store.set('aq',JSON.stringify(AQ));if(r&&r.ok===false&&r.reason==='rate_limited'){AQ=[];store.set('aq','[]');break}}}catch(e){}aqBusy=false}
 $('pvOk')&&($('pvOk').onclick=()=>{store.set('pv','1');$('pvNote').hidden=true});
 if(store.get('pv')==='1'&&$('pvNote'))$('pvNote').hidden=true;
